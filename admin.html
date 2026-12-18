@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faro · Process Book</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f9;color:#172641;font:15px/1.55 system-ui,sans-serif}
+header,nav,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{background:#122543;color:white;padding:18px 5%}
+strong{font-size:24px;letter-spacing:-1px}
+header svg{width:36px}
+header span{color:#c8d5e7;border-left:1px solid #55647b;padding-left:16px}
+button,input,textarea,a{font:inherit;color:inherit}
+button,a{cursor:pointer;border:0;background:white;border-radius:10px;padding:11px 17px;text-decoration:none;font-weight:600}
+button:hover,a:hover{filter:brightness(.94)}
+header button,a{background:#a8f2d5;color:#123447;margin-left:auto}
+main{max-width:1180px;margin:auto;padding:36px 4%}
+nav{justify-content:space-between;margin-bottom:28px}
+input{width:min(100%,370px);padding:14px 18px;border-radius:12px;border:1px solid #d8dfeb}
+small,label{font-weight:700;letter-spacing:1.6px;font-size:11px;text-transform:uppercase;color:#487074}
+h1,h2,p{margin:0 0 10px}
+h1{font-size:clamp(26px,4vw,36px);letter-spacing:-1.3px}
+h2{font-size:26px;line-height:1.25;letter-spacing:-.7px}
+section{display:grid;grid-template-columns:30% 1fr;gap:26px;align-items:start}
+aside button{display:block;text-align:left;width:100%;margin:7px 0;background:transparent;padding:14px}
+aside button[aria-current=true]{background:#d9eee9;color:#075e51}
+article,dialog{background:white;border-radius:18px;padding:clamp(20px,4vw,40px);border:1px solid #dfe4ed;box-shadow:0 6px 22px #12254306}
+article small{display:block;margin-bottom:14px}
+p,footer{color:#566680}
+ol{list-style:none;padding:0;counter-reset:item;margin:24px 0 10px}
+li{display:flex;align-items:baseline;gap:16px;padding:17px 0;border-top:1px solid #edf0f5;counter-increment:item}
+li:before{content:counter(item);color:#007965;background:#e1f6ef;flex:none;text-align:center;border-radius:50%;width:30px;line-height:30px;font-weight:bold}
+footer{font-size:13px;margin-top:22px}
+#status{color:#087765;margin-bottom:15px}
+dialog{width:min(94vw,680px);color:inherit}
+dialog::backdrop{background:#10213ec2}
+textarea{width:100%;height:40vh;padding:14px;border-radius:8px;border:1px solid #adbccd;margin:10px 0}
+.primary{background:#123754;color:white;margin-left:auto}
+#warning{color:#ac331b}
+article,aside{overflow-wrap:anywhere}
+@media(max-width:700px){section{grid-template-columns:1fr;gap:12px}main{padding-top:20px}header span{display:none}aside button{padding:9px;margin:2px 0}input{width:100%}}
+</style>
+<header><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#a8f2d5" d="M20 1 30 10H10ZM14 13H26L31 38H9Z"/><path stroke="#122543" stroke-width="5" d="M10 29 30 20"/><path stroke="#a8f2d5" stroke-width="3" d="M1 9 8 13M39 9 32 13"/></svg><strong>Faro</strong><span>CS Process Book</span><span>Administrador</span><a href="index.html">Vista de agente →</a></header><main><small>Piloto · Datos ficticios</small><h1>Administrar el Process Book</h1><p>Simula una edición y revisa los pasos que vería el agente. Los cambios se descartan al recargar. Usa solo datos ficticios.</p>
+<section style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))"><article><small>Documento maestro</small><h2>Editar ejemplo</h2><label for="steps">Un paso por línea</label><textarea style="height:200px" id="steps">Abre un pedido de ejemplo.
+Elige un motivo en el simulador.
+Revisa la confirmación ficticia.</textarea><button class="primary" id="reset">Restablecer</button></article><article><small>Vista del agente</small><h2>Cómo emitir un reembolso</h2><ol id="result"></ol></article></section><footer>Documentación pendiente · Políticas, criterios de elegibilidad y plazos.</footer></main>
+<script>
+const input=document.getElementById('steps'),output=document.getElementById('result')
+function show(){
+ output.replaceChildren()
+ for(const line of input.value.split('\n').filter(s=>s.trim())){
+ const step=document.createElement('li')
+ step.textContent=line
+ output.append(step)
+ }
+}
+input.oninput=show
+document.getElementById('reset').onclick=()=>{input.value=input.defaultValue;show()}
+show()
+</script></html>

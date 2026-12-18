@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faro · Process Book</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f9;color:#172641;font:15px/1.55 system-ui,sans-serif}
+header,nav,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{background:#122543;color:white;padding:18px 5%}
+strong{font-size:24px;letter-spacing:-1px}
+header svg{width:36px}
+header span{color:#c8d5e7;border-left:1px solid #55647b;padding-left:16px}
+button,input,textarea,a{font:inherit;color:inherit}
+button,a{cursor:pointer;border:0;background:white;border-radius:10px;padding:11px 17px;text-decoration:none;font-weight:600}
+button:hover,a:hover{filter:brightness(.94)}
+header button,a{background:#a8f2d5;color:#123447;margin-left:auto}
+main{max-width:1180px;margin:auto;padding:36px 4%}
+nav{justify-content:space-between;margin-bottom:28px}
+input{width:min(100%,370px);padding:14px 18px;border-radius:12px;border:1px solid #d8dfeb}
+small,label{font-weight:700;letter-spacing:1.6px;font-size:11px;text-transform:uppercase;color:#487074}
+h1,h2,p{margin:0 0 10px}
+h1{font-size:clamp(26px,4vw,36px);letter-spacing:-1.3px}
+h2{font-size:26px;line-height:1.25;letter-spacing:-.7px}
+section{display:grid;grid-template-columns:30% 1fr;gap:26px;align-items:start}
+aside button{display:block;text-align:left;width:100%;margin:7px 0;background:transparent;padding:14px}
+aside button[aria-current=true]{background:#d9eee9;color:#075e51}
+article,dialog{background:white;border-radius:18px;padding:clamp(20px,4vw,40px);border:1px solid #dfe4ed;box-shadow:0 6px 22px #12254306}
+article small{display:block;margin-bottom:14px}
+p,footer{color:#566680}
+ol{list-style:none;padding:0;counter-reset:item;margin:24px 0 10px}
+li{display:flex;align-items:baseline;gap:16px;padding:17px 0;border-top:1px solid #edf0f5;counter-increment:item}
+li:before{content:counter(item);color:#007965;background:#e1f6ef;flex:none;text-align:center;border-radius:50%;width:30px;line-height:30px;font-weight:bold}
+footer{font-size:13px;margin-top:22px}
+#status{color:#087765;margin-bottom:15px}
+dialog{width:min(94vw,680px);color:inherit}
+dialog::backdrop{background:#10213ec2}
+textarea{width:100%;height:40vh;padding:14px;border-radius:8px;border:1px solid #adbccd;margin:10px 0}
+.primary{background:#123754;color:white;margin-left:auto}
+#warning{color:#ac331b}
+article,aside{overflow-wrap:anywhere}
+@media(max-width:700px){section{grid-template-columns:1fr;gap:12px}main{padding-top:20px}header span{display:none}aside button{padding:9px;margin:2px 0}input{width:100%}}
+</style>
+<header><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#a8f2d5" d="M20 1 30 10H10ZM14 13H26L31 38H9Z"/><path stroke="#122543" stroke-width="5" d="M10 29 30 20"/><path stroke="#a8f2d5" stroke-width="3" d="M1 9 8 13M39 9 32 13"/></svg><strong>Faro</strong><span>CS Process Book</span><span>Solo lectura</span><a href="admin.html">Vista de administrador →</a></header>
+<main>
+<nav><div><small id="mode">Piloto · Datos ficticios</small><h1>Guía de soporte</h1></div><input type="search" id="query" placeholder="Buscar proceso, macro o palabra…" aria-label="Buscar"></nav>
+<div id="shortcuts" class="row"></div>
+<div role="status" id="status"></div>
+<section><aside><small id="count"></small><div id="list"></div></aside><article id="page"></article></section>
+<footer id="note"></footer>
+</main>
+<style>
+article p{white-space:pre-line}
+article button{margin:6px 8px 4px 0;background:#e1f6ef;color:#075e51}
+article button.choice{background:#075e51;color:white;min-width:90px}
+article button:hover{filter:brightness(.87)}
+article h3{font-size:14px;margin:24px 0 4px}
+aside small{display:block;margin:16px 0 6px}
+aside button{margin:0}
+#status{font-size:14px}
+</style>
+<style>
+main{max-width:1370px}
+#shortcuts:not(:empty){margin:-8px 0 22px;gap:8px}
+#shortcuts button{font-size:13px;border:1px solid #d5e0eb;padding:9px 14px}
+#shortcuts .todo{color:#805012;background:#fff6e1;border-color:#efd79f}
+#shortcuts .key{color:white;background:#075e51}
+.readerTools button{font-size:13px}
+
+section{grid-template-columns:minmax(245px,26%) minmax(0,1fr)}
+article,aside{min-width:0}
+aside{position:sticky;top:10px;max-height:96vh;overflow:auto}
+aside button{font-size:14px;padding:10px 12px}
+aside small{padding-left:10px}
+.pending{background:#fff6e1;color:#714b16;padding:16px;border-radius:12px;margin:16px 0;font-size:14px}
+.pending b{display:block;margin-bottom:4px}
+details{margin:10px 0;color:#53637c;font-size:13px}
+summary{cursor:pointer}
+.readerTools{position:sticky;top:0;background:white;padding:9px 0;border-bottom:1px solid #dee6ed;z-index:1}
+select{color:inherit;font:inherit;padding:10px;border:1px solid #d8dfeb;border-radius:9px;max-width:100%;width:320px}
+.document h3{font-size:19px;color:#126954;scroll-margin-top:140px}
+.document img{display:block;max-width:100%;max-height:470px;margin:14px auto;cursor:zoom-in}
+.scroll{overflow:auto;margin:14px 0}
+.grid{max-height:54vh}
+table{border-collapse:separate;border-spacing:0;font-size:13px;text-align:left;width:100%}
+td,th{vertical-align:top;padding:10px;min-width:92px;border-bottom:1px solid #e2e9f1;white-space:pre-line}
+td p{margin:2px}
+th{background:#132745;color:white;position:sticky;top:0}
+tr:nth-child(even){background:#f5f8fb}
+.grid td:first-child{font-weight:650;min-width:135px}
+.grid td:last-child{min-width:220px}
+td.yes{color:#096445;background:#e8f8f1}
+td.no{color:#973526;background:#fff0ed}
+#zoom{width:auto;max-width:96vw;padding:12px}
+#zoom img{max-width:100%;display:block}
+#zoom button{position:sticky;top:0;background:#122543;color:white}
+@media(max-width:760px){section{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:240px}.readerTools button{font-size:12px}}
+</style>
+<dialog id="zoom"><button onclick="this.parentElement.close()">Cerrar imagen</button><img id="zoomImage" alt="Imagen ampliada"></dialog>
+<script>window.bundle={"book": {"roots": ["refund", "eligibility", "policies", "256", "259", "262", "265"], "nodes": {"256": {"label": "Proceso \u00b7 Pedidos", "title": "Verificar un pedido", "body": "Busca la referencia de prueba. \u00bfHay una sola coincidencia?", "choices": {"S\u00ed": "257", "No": "258"}, "number": 1}, "257": {"label": "Resultado", "title": "Pedido identificado", "body": "Confirma el estado que aparece en la ficha de prueba.", "choices": {}, "number": 2}, "258": {"label": "Resultado", "title": "Revisar referencia", "body": "Pide que confirmen la referencia antes de continuar.", "choices": {}, "number": 3}, "259": {"label": "Proceso \u00b7 Documentaci\u00f3n", "title": "Revisar una fotograf\u00eda", "body": "Revisa el enfoque y el fondo. \u00bfSe ve la imagen con claridad?", "choices": {"S\u00ed": "260", "No": "261"}, "number": 4}, "260": {"label": "Resultado", "title": "Imagen legible", "body": "Contin\u00faa con la revisi\u00f3n del documento.", "choices": {}, "number": 5}, "261": {"label": "Resultado", "title": "Nueva fotograf\u00eda", "body": "Explica c\u00f3mo tomar otra fotograf\u00eda con luz uniforme.", "choices": {}, "number": 6}, "262": {"label": "Proceso \u00b7 Pedidos", "title": "Solicitar reprocesamiento", "body": "Consulta el motivo de rechazo. \u00bfSe corrigi\u00f3 el problema?", "choices": {"S\u00ed": "263", "No": "264"}, "number": 7}, "263": {"label": "Resultado", "title": "Enviar a revisi\u00f3n", "body": "Registra la correcci\u00f3n en el caso de prueba.", "choices": {}, "number": 8}, "264": {"label": "Resultado", "title": "Correcci\u00f3n pendiente", "body": "Indica qu\u00e9 debe corregirse antes de reenviar.", "choices": {}, "number": 9}, "265": {"label": "Proceso \u00b7 Documentaci\u00f3n", "title": "Consultar requisitos por pa\u00eds", "body": "Busca el destino y el tipo de tr\u00e1mite. \u00bfExiste una ficha vigente?", "choices": {"S\u00ed": "266", "No": "267"}, "number": 10}, "266": {"label": "Resultado", "title": "Ficha disponible", "body": "Consulta los requisitos de la ficha de ejemplo.", "choices": {}, "number": 11}, "267": {"label": "Resultado", "title": "Ficha pendiente", "body": "Solicita una revisi\u00f3n al responsable de la gu\u00eda.", "choices": {}, "number": 12}, "policies": {"title": "Pol\u00edticas", "label": "Proceso \u00b7 Pol\u00edticas", "number": 4, "choices": {}, "steps": []}, "refund": {"title": "C\u00f3mo emitir un reembolso", "label": "Proceso \u00b7 Reembolsos", "number": 4, "choices": {}, "steps": ["Abre un pedido de ejemplo.", "Elige un motivo en el simulador.", "Revisa la confirmaci\u00f3n ficticia."]}, "eligibility": {"title": "\u00d3rdenes elegibles", "label": "Proceso \u00b7 Reembolsos", "number": 4, "choices": {}, "steps": []}}, "version": "21f40e263f"}, "library": {"docs": [{"title": "Gu\u00eda de atenci\u00f3n", "files": ["Ejemplo ficticio"], "blocks": [{"text": "Handling Refunds", "heading": true}, {"text": "Simulaci\u00f3n de un pedido de prueba. No se procesa ning\u00fan pago."}]}, {"title": "Escalaciones", "files": ["Ejemplo ficticio"], "blocks": [{"text": "Caso de prueba", "heading": true}, {"text": "Consulta con el supervisor ficticio."}]}, {"title": "Product Training - Pa\u00eds A", "files": ["Ejemplo ficticio"], "blocks": [{"text": "Tr\u00e1mite de ejemplo", "heading": true}, {"text": "Revisa el formulario de prueba."}]}, {"title": "Reprocesamiento", "files": ["Ejemplo ficticio"], "sheets": [{"name": "Productos de ejemplo", "headers": ["Producto", "Reprocesamiento"], "rows": [["Producto A", "S\u00ed"], ["Producto B", "No"]]}]}], "images": {}}};window.staticBook=bundle.book;
+let libraryData={docs:[],images:{}}
+let previousProcess=null
+const pending={
+ eligibility:'Aquí van los estados de orden elegibles, las exclusiones, las excepciones y el responsable de aprobar cada caso. El manual de prueba incluye criterios de referencia. Falta confirmar su vigencia.',
+ policies:'Aquí se incluirán las políticas aprobadas, con alcance, condiciones, excepciones, fecha de vigencia y responsable. El manual de prueba hace referencia a políticas externas. Falta incorporar y validar los textos oficiales.',
+ '19':'Aquí van los procedimientos generales. Para cada uno se necesita el motivo de consulta, los pasos, las decisiones, las excepciones y cuándo escalar.',
+ '20':'Aquí van los métodos admitidos, el procedimiento para pagos rechazados o duplicados y los criterios de escalación. Falta documentar los pasos y plazos.',
+}
+function notice(page,text){
+ const box=add(page,'div','')
+ box.className='pending'
+ add(box,'b','Pendiente de documentación')
+ add(box,'div',text)
+}
+function attachDocs(data){
+ const groups=['Referencias','Product Training · Ejemplos']
+ libraryData.docs.forEach((doc,i)=>{
+  const training=/^(Vietnam|Israel|United Kingdom|Product Training - )/.test(doc.title)
+  const key='doc'+i
+  const text=JSON.stringify(doc,(k,v)=>k==='image'?undefined:v).replace(/"(\w+)":/g,' ')
+  const terms=training?'país visa requisitos formación documentos '+(doc.title.startsWith('United')?'reino unido':''):
+    doc.sheets?'reprocesar reprocessing producto país':''
+  data.nodes[key]={title:doc.title,label:'Proceso · '+groups[+training],choices:{},doc,
+    body:terms+' '+text,search:norm(terms+' '+doc.title+' '+text)}
+  data.roots.push(key)
+ })
+}
+function related(page){
+ const links={
+  refund:[['Guía de atención','Handling Refunds'],['Escalaciones','']],
+  eligibility:[['Guía de atención','Handling Refunds']],
+  policies:[['Guía de atención','Handling Refunds'],['Reputación','']],
+  '19':[['Reprocesamiento',''],['Escalaciones',''],['Fotos editadas','']],
+  '20':[['Escalaciones','']],
+  workflow:[['Glosario',''],['Guía de atención','']]
+ }
+ const available=(links[root]||[]).map(([name,section])=>[book.roots.find(id=>book.nodes[id].doc?.title.includes(name)),section]).filter(([id])=>id)
+ if(!available.length)return
+ add(page,'h3','Consultar aquí')
+ for(const [id,section] of available){
+  add(page,'button',section||book.nodes[id].title,()=>{
+   previousProcess={root,path,query:$('query').value}
+   $('query').value=''
+   select(id)
+   if(section)jump(section)
+  })
+ }
+}
+function jump(text){
+ const target=[...$('page').querySelectorAll('h3')].find(el=>el.textContent.trim()===text)
+ target?.scrollIntoView({block:'start'})
+}
+function highlight(parent,text,q){
+ if(!q)return
+ const index=norm(text).indexOf(q)
+ if(index<0)return
+ parent.replaceChildren(document.createTextNode(text.slice(0,index)))
+ add(parent,'mark',text.slice(index,index+q.length))
+ parent.append(text.slice(index+q.length))
+}
+function blocks(parent,items,q){
+ for(const item of items){
+  if(item.text){
+   const line=add(parent,item.heading?'h3':'p',item.text)
+   highlight(line,item.text,q)
+  }else if(item.image){
+   const image=add(parent,'img','')
+   image.alt='Ilustración de la guía'
+   image.loading='lazy'
+   image.src=libraryData.images[item.image]
+   image.onclick=()=>{ $('zoomImage').src=image.src;$('zoom').showModal() }
+  }else if(item.table){
+   const box=add(parent,'div','')
+   box.className='scroll'
+   const table=add(box,'table','')
+   for(const row of item.table){
+    const tr=add(table,'tr','')
+    for(const cell of row){
+     const td=add(tr,'td','')
+     td.colSpan=cell.span
+     blocks(td,cell.blocks,q)
+    }
+   }
+  }
+ }
+}
+function sheet(parent,s,q){
+ add(parent,'h3',s.name)
+ if(s.note)add(parent,'p',s.note)
+ const input=add(parent,'input','')
+ input.type='search'
+ input.placeholder='Filtrar producto, clasificación o nota…'
+ input.setAttribute('aria-label','Filtrar '+s.name)
+ const count=add(parent,'p','')
+ const box=add(parent,'div','')
+ box.className='scroll grid'
+ const table=add(box,'table','')
+ const header=add(add(table,'thead',''),'tr','')
+ s.headers.forEach(h=>add(header,'th',h))
+ const tbody=add(table,'tbody','')
+ function filter(){
+  const value=norm(input.value.trim())
+  const rows=s.rows.filter(r=>norm(r.join(' ')).includes(value))
+  tbody.replaceChildren()
+  count.textContent=rows.length+' de '+s.rows.length+' filas · — indica un campo vacío en el original'
+  for(const row of rows){
+   const tr=add(tbody,'tr','')
+   for(const value of row){
+    const td=add(tr,'td',value||'—')
+    if(['yes','no'].includes(value.toLowerCase()))td.className=value.toLowerCase()
+   }
+  }
+ }
+ if(s.rows.length>1&&s.rows.some(r=>norm(r.join(' ')).includes(q)))input.value=q
+ if(s.rows.length<=1)input.hidden=true
+ input.oninput=filter
+ filter()
+}
+function reader(page,node){
+ const d=node.doc,q=norm($('query').value.trim())
+ if(previousProcess){
+  const prev=previousProcess
+  const back=add(page,'button','← '+book.nodes[prev.root].title,()=>{
+   previousProcess=null
+   $('query').value=prev.query
+   root=prev.root
+   path=prev.path
+   render()
+   page.scrollIntoView()
+  })
+  back.className='back'
+ }
+ add(page,'small',node.label.slice(10))
+ add(page,'h2',d.title)
+ if(node.label.includes('Training')){
+  add(page,'button','Ver todos los procesos',()=>{$('query').value='';render()})
+  const sheetId=book.roots.find(id=>book.nodes[id].doc?.sheets)
+  if(sheetId)add(page,'button','Consultar reprocesamiento',()=>{
+   previousProcess={root,path,query:$('query').value}
+   $('query').value=''
+   select(sheetId)
+   const input=page.querySelector('input')
+   if(input){input.value=d.title.split(' ')[0];input.oninput()}
+  })
+ }
+ const details=add(page,'details','')
+ add(details,'summary','Fuentes · '+d.files.length)
+ d.files.forEach(f=>add(details,'p',f))
+ if(node.label.includes('Training'))notice(page,'Ejemplo de formación para este producto. Falta completar el catálogo y confirmar la vigencia de cada guía.')
+ if(d.sheets){
+  d.sheets.forEach(s=>sheet(page,s,q))
+  return
+ }
+ const tools=add(page,'div','')
+ tools.className='readerTools'
+ if(page.querySelector('.back'))tools.append(page.querySelector('.back'))
+ const sectionMenu=add(tools,'select','')
+ sectionMenu.setAttribute('aria-label','Ir a sección')
+ add(sectionMenu,'option','Ir a sección…')
+ const body=add(page,'div','')
+ body.className='document'
+ blocks(body,d.blocks,q)
+ const headings=[...body.querySelectorAll('h3')]
+ headings.forEach(h=>add(sectionMenu,'option',h.textContent))
+ sectionMenu.onchange=()=>headings[sectionMenu.selectedIndex-1]?.scrollIntoView()
+ const marks=[...body.querySelectorAll('mark')]
+ let index=0
+ if(marks.length)add(tools,'button','Ver coincidencias · '+marks.length,()=>marks[index++%marks.length].scrollIntoView({block:'center'}))
+}
+
+const $=id=>document.getElementById(id)
+let book,root,path=[]
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+function add(parent,tag,text,action){
+ const el=document.createElement(tag)
+ el.textContent=text
+ if(action)el.onclick=action
+ parent.append(el)
+ return el
+}
+function select(id){
+ if(!book.nodes[id].doc)previousProcess=null
+ root=id
+ path=[{id}]
+ render()
+ if(innerWidth<=760)$('page').scrollIntoView({block:'start'})
+ else window.scrollTo(0,0)
+}
+function matches(id,q,seen=new Set()){
+ if(seen.has(id))return false
+ seen.add(id)
+ const n=book.nodes[id]
+ if(n.search)return n.search.includes(q)||norm(n.label).includes(q)
+ return norm([n.label,n.title,n.body,n.macro,...(n.steps||[]),...Object.keys(n.choices)].join(' ')).includes(q)||
+ Object.values(n.choices).some(next=>matches(next,q,seen))
+}
+function render(){
+ if(!book)return
+ const list=$('list'),page=$('page'),nodes=book.nodes
+ const lastScroll=list.parentElement.scrollTop
+ list.replaceChildren()
+ page.replaceChildren()
+ const shortcuts=$('shortcuts')
+ shortcuts.replaceChildren()
+ for(const [name,test,style] of [
+  ['Product Training · Ejemplos',n=>n.label.includes('Training'),'key'],
+  ['Reprocesamiento',n=>n.doc?.sheets,''],
+  ['Escalaciones',n=>n.doc?.title==='Escalaciones',''],
+  ['Políticas pendientes',n=>n===nodes.policies&&!n.steps.length,'todo']
+ ]){
+  const target=book.roots.find(id=>test(nodes[id]))
+  if(target)add(shortcuts,'button',name,()=>{
+   $('query').value=style==='key'?'Product Training · Ejemplos':''
+   previousProcess=null
+   select(target)
+  }).className=style
+ }
+
+ $('mode').textContent=nodes.refund?'Piloto · Datos ficticios':'Piloto · Datos ficticios'
+ const ids=book.roots.filter(id=>matches(id,norm($('query').value.trim())))
+ $('count').textContent='Procesos y guías · '+ids.length
+ if(!ids.length){add(page,'h2','Sin resultados');return}
+ if(!ids.includes(root)){root=ids[0];path=[{id:root}]}
+ for(const group of new Set(ids.map(id=>nodes[id].label))){
+  add(list,'small',group.slice(10))
+  for(const id of ids.filter(k=>nodes[k].label===group)){
+   add(list,'button',nodes[id].steps?.length===0?'Pendiente · '+(nodes[id].title==='Contenido pendiente'||id==='policies'?group.slice(10):nodes[id].title):nodes[id].title,()=>select(id)).setAttribute('aria-current',id===root)
+  }
+ }
+ $('list').parentElement.scrollTop=lastScroll
+ const node=nodes[path.at(-1).id],options=Object.entries(node.choices)
+ if(node.doc){reader(page,node);return}
+ if(node.steps){
+  const category=node.label.slice(10)
+  add(page,'small',category+(node.number?' · Diapositiva '+node.number:''))
+  add(page,'h2',node.title==='Contenido pendiente'||(root==='policies'&&!node.steps.length)?category:node.title)
+  if(!node.steps.length){
+   notice(page,pending[root]||'Faltan las instrucciones de este proceso.')
+   related(page)
+   return
+  }
+  const ol=add(page,'ol','')
+  for(const step of node.steps)add(ol,'li',step)
+  if(node.macro){
+   add(page,'h3','Macro')
+   add(page,'p',node.macro)
+  }
+  if(root==='refund'){
+   notice(page,'Falta confirmar los plazos por método de pago y la política vigente. Consulta la referencia de prueba antes de continuar.')
+   add(page,'button','Órdenes Elegibles →',()=>{$('query').value='';select('eligibility')})
+  }
+  related(page)
+  return
+ }
+ add(page,'small',(options.length?'Paso '+path.length:'Resultado')+' · Diapositiva '+node.number)
+ add(page,'h2',node.title)
+ add(page,'p',node.body)
+ if(options.length)add(page,'h3','Elige una opción')
+ for(const [answer,id] of options){
+  add(page,'button',answer+' →',()=>{path.push({id,answer});render()}).className='choice'
+ }
+ if(path.length>1){
+  add(page,'h3','Tu recorrido')
+  const ol=add(page,'ol','')
+  path.slice(0,-1).forEach((step,i)=>add(ol,'li',nodes[step.id].title+' → '+path[i+1].answer))
+  add(page,'button','← Volver',()=>{path.pop();render()})
+  add(page,'button','Reiniciar proceso',()=>select(root))
+ }
+}
+$('query').oninput=render
+async function refresh(){
+ try{
+  const data=window.staticBook||await (await fetch('./book.json',{cache:'no-store'})).json()
+  if(!data.version)throw Error()
+  if(book?.version!==data.version||book?.libraryVersion!==data.libraryVersion){
+   if(window.bundle)libraryData=window.bundle.library
+   else if(data.libraryVersion && book?.libraryVersion!==data.libraryVersion)libraryData=await (await fetch('./library.json',{cache:'no-store'})).json()
+   attachDocs(data)
+   previousProcess=null
+   const changed=!!book
+   book=data
+   if(!book.nodes[root])path=[]
+   if(!path.every((s,i)=>book.nodes[s.id]&&(!i||book.nodes[path[i-1].id].choices[s.answer]===s.id)))path=[{id:root}]
+   render()
+   $('note').textContent='Process Book · Versión '+book.version
+   if(changed)$('note').textContent+=' · Actualizado ahora. Revisa las decisiones anteriores.'
+  }
+  $('status').textContent=data.libraryError?'No se pudieron actualizar las referencias. Revisa las fuentes.':data.stale?'Error en la presentación. Se muestra la última versión válida.':''
+ }catch{$('status').textContent='Sin conexión con el manual. Reintentando…'}
+ if(!window.staticBook)setTimeout(refresh,5000)
+}
+refresh()
+</script>
+</html>
