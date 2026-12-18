@@ -44,7 +44,7 @@ article,aside{overflow-wrap:anywhere}
 <header><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#a8f2d5" d="M20 1 30 10H10ZM14 13H26L31 38H9Z"/><path stroke="#122543" stroke-width="5" d="M10 29 30 20"/><path stroke="#a8f2d5" stroke-width="3" d="M1 9 8 13M39 9 32 13"/></svg><strong>Faro</strong><span>CS Process Book</span><span>Solo lectura</span><a href="admin.html">Vista de administrador →</a></header>
 <main>
 <nav><div><small id="mode">Piloto · Datos ficticios</small><h1>Guía de soporte</h1></div><input type="search" id="query" placeholder="Buscar proceso, macro o palabra…" aria-label="Buscar"></nav>
-<div id="shortcuts" class="row"></div>
+<p id="adminHelp"></p><div id="shortcuts" class="row"></div>
 <div role="status" id="status"></div>
 <section><aside><small id="count"></small><div id="list"></div></aside><article id="page"></article></section>
 <footer id="note"></footer>
@@ -97,7 +97,35 @@ td.no{color:#973526;background:#fff0ed}
 @media(max-width:760px){section{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:240px}.readerTools button{font-size:12px}}
 </style>
 <dialog id="zoom"><button onclick="this.parentElement.close()">Cerrar imagen</button><img id="zoomImage" alt="Imagen ampliada"></dialog>
-<script>window.bundle={"book": {"roots": ["refund", "eligibility", "policies", "256", "259", "262", "265"], "nodes": {"256": {"label": "Proceso \u00b7 Pedidos", "title": "Verificar un pedido", "body": "Busca la referencia de prueba. \u00bfHay una sola coincidencia?", "choices": {"S\u00ed": "257", "No": "258"}, "number": 1}, "257": {"label": "Resultado", "title": "Pedido identificado", "body": "Confirma el estado que aparece en la ficha de prueba.", "choices": {}, "number": 2}, "258": {"label": "Resultado", "title": "Revisar referencia", "body": "Pide que confirmen la referencia antes de continuar.", "choices": {}, "number": 3}, "259": {"label": "Proceso \u00b7 Documentaci\u00f3n", "title": "Revisar una fotograf\u00eda", "body": "Revisa el enfoque y el fondo. \u00bfSe ve la imagen con claridad?", "choices": {"S\u00ed": "260", "No": "261"}, "number": 4}, "260": {"label": "Resultado", "title": "Imagen legible", "body": "Contin\u00faa con la revisi\u00f3n del documento.", "choices": {}, "number": 5}, "261": {"label": "Resultado", "title": "Nueva fotograf\u00eda", "body": "Explica c\u00f3mo tomar otra fotograf\u00eda con luz uniforme.", "choices": {}, "number": 6}, "262": {"label": "Proceso \u00b7 Pedidos", "title": "Solicitar reprocesamiento", "body": "Consulta el motivo de rechazo. \u00bfSe corrigi\u00f3 el problema?", "choices": {"S\u00ed": "263", "No": "264"}, "number": 7}, "263": {"label": "Resultado", "title": "Enviar a revisi\u00f3n", "body": "Registra la correcci\u00f3n en el caso de prueba.", "choices": {}, "number": 8}, "264": {"label": "Resultado", "title": "Correcci\u00f3n pendiente", "body": "Indica qu\u00e9 debe corregirse antes de reenviar.", "choices": {}, "number": 9}, "265": {"label": "Proceso \u00b7 Documentaci\u00f3n", "title": "Consultar requisitos por pa\u00eds", "body": "Busca el destino y el tipo de tr\u00e1mite. \u00bfExiste una ficha vigente?", "choices": {"S\u00ed": "266", "No": "267"}, "number": 10}, "266": {"label": "Resultado", "title": "Ficha disponible", "body": "Consulta los requisitos de la ficha de ejemplo.", "choices": {}, "number": 11}, "267": {"label": "Resultado", "title": "Ficha pendiente", "body": "Solicita una revisi\u00f3n al responsable de la gu\u00eda.", "choices": {}, "number": 12}, "policies": {"title": "Pol\u00edticas", "label": "Proceso \u00b7 Pol\u00edticas", "number": 4, "choices": {}, "steps": []}, "refund": {"title": "C\u00f3mo emitir un reembolso", "label": "Proceso \u00b7 Reembolsos", "number": 4, "choices": {}, "steps": ["Abre un pedido de ejemplo.", "Elige un motivo en el simulador.", "Revisa la confirmaci\u00f3n ficticia."]}, "eligibility": {"title": "\u00d3rdenes elegibles", "label": "Proceso \u00b7 Reembolsos", "number": 4, "choices": {}, "steps": []}}, "version": "21f40e263f"}, "library": {"docs": [{"title": "Gu\u00eda de atenci\u00f3n", "files": ["Ejemplo ficticio"], "blocks": [{"text": "Handling Refunds", "heading": true}, {"text": "Simulaci\u00f3n de un pedido de prueba. No se procesa ning\u00fan pago."}]}, {"title": "Escalaciones", "files": ["Ejemplo ficticio"], "blocks": [{"text": "Caso de prueba", "heading": true}, {"text": "Consulta con el supervisor ficticio."}]}, {"title": "Product Training - Pa\u00eds A", "files": ["Ejemplo ficticio"], "blocks": [{"text": "Tr\u00e1mite de ejemplo", "heading": true}, {"text": "Revisa el formulario de prueba."}]}, {"title": "Reprocesamiento", "files": ["Ejemplo ficticio"], "sheets": [{"name": "Productos de ejemplo", "headers": ["Producto", "Reprocesamiento"], "rows": [["Producto A", "S\u00ed"], ["Producto B", "No"]]}]}], "images": {}}};window.staticBook=bundle.book;
+<style>
+.sheetNote,.guidance{border-left:4px solid #0c816f;background:#edf9f6;padding:12px;margin:10px 0;font-size:14px}
+.guidance{background:#f3f6fa;border-color:#647ea2}
+.guidance div{margin-bottom:5px}
+.unknown{background:#fff5d8;color:#81500d;padding:9px}
+.rowId{color:#63748a;font-weight:400;font-size:11px}
+.filters{margin:9px 0}
+.filters button,.grid button{font-size:13px;padding:9px 12px}
+.filters [aria-pressed=true]{background:#133453;color:white}
+.grid td:first-child{min-width:80px}
+.grid td:last-child{min-width:250px}
+.grid th{min-width:74px}
+.grid td{overflow-wrap:normal}
+.grid td:last-child{overflow-wrap:anywhere}
+#editor textarea{height:180px}
+#failure{color:#9d3012}
+#editor label{display:block;margin:12px 0}
+#editor select{width:100%}
+#adminHelp{margin-bottom:15px}
+</style>
+<dialog id="editor">
+<small id="editInfo"></small><h2 id="product"></h2>
+<label for="decision">¿Se puede reprocesar?</label>
+<select id="decision"><option value="">Pendiente</option><option value="Yes">Sí</option><option value="No">No</option></select>
+<label for="notes">Notas del producto</label><textarea maxlength="32000" id="notes"></textarea>
+<p id="failure" role="alert"></p>
+<button onclick="this.closest('dialog').close()">Cancelar</button><button id="saveRow" class="primary">Guardar</button>
+</dialog>
+<script>window.publicDemo=true;window.demoAdmin=false;window.bundle={"book": {"roots": ["refund", "eligibility", "policies", "256", "259", "262", "265"], "nodes": {"256": {"label": "Proceso · Pedidos", "title": "Verificar un pedido", "body": "Busca la referencia de prueba. ¿Hay una sola coincidencia?", "choices": {"Sí": "257", "No": "258"}, "number": 1}, "257": {"label": "Resultado", "title": "Pedido identificado", "body": "Confirma el estado que aparece en la ficha de prueba.", "choices": {}, "number": 2}, "258": {"label": "Resultado", "title": "Revisar referencia", "body": "Pide que confirmen la referencia antes de continuar.", "choices": {}, "number": 3}, "259": {"label": "Proceso · Documentación", "title": "Revisar una fotografía", "body": "Revisa el enfoque y el fondo. ¿Se ve la imagen con claridad?", "choices": {"Sí": "260", "No": "261"}, "number": 4}, "260": {"label": "Resultado", "title": "Imagen legible", "body": "Continúa con la revisión del documento.", "choices": {}, "number": 5}, "261": {"label": "Resultado", "title": "Nueva fotografía", "body": "Explica cómo tomar otra fotografía con luz uniforme.", "choices": {}, "number": 6}, "262": {"label": "Proceso · Pedidos", "title": "Solicitar reprocesamiento", "body": "Consulta el motivo de rechazo. ¿Se corrigió el problema?", "choices": {"Sí": "263", "No": "264"}, "number": 7}, "263": {"label": "Resultado", "title": "Enviar a revisión", "body": "Registra la corrección en el caso de prueba.", "choices": {}, "number": 8}, "264": {"label": "Resultado", "title": "Corrección pendiente", "body": "Indica qué debe corregirse antes de reenviar.", "choices": {}, "number": 9}, "265": {"label": "Proceso · Documentación", "title": "Consultar requisitos por país", "body": "Busca el destino y el tipo de trámite. ¿Existe una ficha vigente?", "choices": {"Sí": "266", "No": "267"}, "number": 10}, "266": {"label": "Resultado", "title": "Ficha disponible", "body": "Consulta los requisitos de la ficha de ejemplo.", "choices": {}, "number": 11}, "267": {"label": "Resultado", "title": "Ficha pendiente", "body": "Solicita una revisión al responsable de la guía.", "choices": {}, "number": 12}, "policies": {"title": "Políticas", "label": "Proceso · Políticas", "number": 4, "choices": {}, "steps": []}, "refund": {"title": "Cómo emitir un reembolso", "label": "Proceso · Reembolsos", "number": 4, "choices": {}, "steps": ["Abre un pedido de ejemplo.", "Elige un motivo en el simulador.", "Revisa la confirmación ficticia."]}, "eligibility": {"title": "Órdenes elegibles", "label": "Proceso · Reembolsos", "number": 4, "choices": {}, "steps": []}}, "version": "21f40e263f"}, "library": {"docs": [{"title": "Guía de atención", "files": ["Ejemplo ficticio"], "blocks": [{"text": "Handling Refunds", "heading": true}, {"text": "Simulación de un pedido de prueba. No se procesa ningún pago."}]}, {"title": "Escalaciones", "files": ["Ejemplo ficticio"], "blocks": [{"text": "Caso de prueba", "heading": true}, {"text": "Consulta con el supervisor ficticio."}]}, {"title": "Product Training - País A", "files": ["Ejemplo ficticio"], "blocks": [{"text": "Trámite de ejemplo", "heading": true}, {"text": "Revisa el formulario de prueba."}]}, {"title": "Product Training - País B", "files": ["Product Training - País B.docx"], "blocks": [{"text": "Ejemplo ficticio", "heading": true}, {"text": "Guía de práctica. Pendiente de documentación."}]}, {"title": "Product Training - País C", "files": ["Product Training - País C.docx"], "blocks": [{"text": "Ejemplo ficticio", "heading": true}, {"text": "Guía de práctica. Pendiente de documentación."}]}, {"title": "Glosario", "files": ["Glosario.docx"], "blocks": [{"text": "Ejemplo ficticio", "heading": true}, {"text": "Guía de práctica. Pendiente de documentación."}]}, {"title": "Reputación", "files": ["Reputación.docx"], "blocks": [{"text": "Ejemplo ficticio", "heading": true}, {"text": "Guía de práctica. Pendiente de documentación."}]}, {"title": "Fotos de ejemplo", "files": ["Fotos de ejemplo.docx"], "blocks": [{"text": "Ejemplo ficticio", "heading": true}, {"text": "Guía de práctica. Pendiente de documentación."}]}, {"title": "Reprocesamiento por producto", "files": ["Reprocessing List · Demo.xlsx"], "sheets": [{"name": "Reprocessing List", "headers": ["Producto", "Clase", "Reprocesar", "Activo", "Notas"], "rows": [["Producto 001", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 002", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 003", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 004", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 005", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 006", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 007", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 008", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 009", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 010", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 011", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 012", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 013", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 014", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 015", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 016", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 017", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 018", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 019", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 020", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 021", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 022", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 023", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 024", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 025", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 026", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 027", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 028", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 029", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 030", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 031", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 032", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 033", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 034", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 035", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 036", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 037", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 038", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 039", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 040", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 041", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 042", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 043", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 044", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 045", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 046", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 047", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 048", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 049", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 050", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 051", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 052", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 053", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 054", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 055", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 056", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 057", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 058", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 059", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 060", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 061", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 062", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 063", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 064", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 065", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 066", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 067", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 068", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 069", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 070", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 071", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 072", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 073", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 074", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 075", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 076", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 077", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 078", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 079", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 080", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 081", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 082", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 083", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 084", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 085", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 086", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 087", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 088", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 089", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 090", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 091", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 092", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 093", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 094", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 095", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 096", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 097", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 098", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 099", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 100", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 101", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 102", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 103", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 104", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 105", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 106", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 107", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 108", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 109", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 110", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 111", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 112", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 113", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 114", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 115", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 116", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 117", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 118", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 119", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 120", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 121", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 122", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 123", "Demo", "No", "Yes", "Verificar alternativas en el simulador."], ["Producto 124", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 125", "Demo", "", "Yes", "Falta confirmación del equipo de prueba."], ["Producto 126", "Demo", "Yes", "Yes", "Revisar el formulario de ejemplo."], ["Producto 127", "Demo", "No", "Yes", "Verificar alternativas en el simulador."]], "numbers": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129], "comments": {}, "note": "Ejercicio con 127 productos ficticios. Los cambios solo se comparten entre pestañas de este navegador."}, {"name": "General Info", "headers": ["Indicaciones"], "rows": [["Para practicar, elige un producto pendiente y completa su estado y sus notas desde Administración."]]}]}], "images": {}}};window.staticBook=bundle.book;
 let libraryData={docs:[],images:{}}
 let previousProcess=null
 const pending={
@@ -115,7 +143,8 @@ function notice(page,text){
 function attachDocs(data){
  const groups=['Referencias','Product Training · Ejemplos']
  libraryData.docs.forEach((doc,i)=>{
-  const training=/^(Vietnam|Israel|United Kingdom|Product Training - )/.test(doc.title)
+  applyDemo(doc)
+  const training=/^(Product Training - )/.test(doc.title)
   const key='doc'+i
   const text=JSON.stringify(doc,(k,v)=>k==='image'?undefined:v).replace(/"(\w+)":/g,' ')
   const terms=training?'país visa requisitos formación documentos '+(doc.title.startsWith('United')?'reino unido':''):
@@ -184,36 +213,148 @@ function blocks(parent,items,q){
   }
  }
 }
-function sheet(parent,s,q){
+const token=location.hash.startsWith('#admin=')?location.hash.slice(7):''
+let admin=!!token||!!window.demoAdmin
+const demo=!!window.publicDemo
+const demoKey='faro-reprocessing-v2'
+const auth=()=>({Authorization:'Bearer '+token})
+const labels={Yes:'Sí',No:'No','':'Pendiente'}
+const rules={
+ Yes:'Sí · Continúa con el siguiente paso del proceso y revisa las condiciones del producto.',
+ No:'No · Lee las notas del producto y sigue los pasos indicados.',
+ '':'Pendiente o no listado · Escala según las pautas y consulta a el equipo de ejemplo. No asumas que se puede reprocesar.'
+}
+let filterText='',filterState='all',activeSheet=null
+function readDemo(){
+ try{return JSON.parse(localStorage.getItem(demoKey)||'{}')}catch{return {}}
+}
+function applyDemo(doc){
+ if(!demo||!doc.sheets)return
+ const changes=readDemo()
+ doc.sheets[0].rows.forEach((r,i)=>{
+  const edit=changes[i]
+  if(edit){r[2]=edit.status;r[4]=edit.note}
+ })
+}
+function editRow(doc,i,rerender){
+ const s=doc.sheets[0],r=s.rows[i],modal=$('editor')
+ $('product').textContent=r[0]
+ $('decision').value=r[2]
+ $('notes').value=r[4]
+ $('editInfo').textContent=(demo?'Prueba local · Solo este navegador':'Excel · '+doc.files[0])+' · Fila '+s.numbers[i]
+ $('failure').textContent=''
+ $('saveRow').disabled=false
+ $('saveRow').textContent=demo?'Guardar en este navegador':'Guardar en Excel'
+ $('saveRow').onclick=async()=>{
+  const change={product:r[0],row:s.numbers[i],file:doc.files[0],revision:doc.revision,status:$('decision').value,note:$('notes').value.trim()}
+  $('saveRow').disabled=true
+  try{
+   if(demo){
+    const changes=readDemo()
+    changes[i]={status:change.status,note:change.note}
+    localStorage.setItem(demoKey,JSON.stringify(changes))
+   }else{
+    const res=await fetch('./update',{method:'POST',headers:{...auth(),'Content-Type':'application/json'},body:JSON.stringify(change)})
+    if(!res.ok)throw Error()
+    doc.revision=(await res.json()).revision
+   }
+   r[2]=change.status
+   r[4]=change.note
+   modal.close()
+   rerender()
+   $('status').textContent=demo?'Guardado para este navegador. Abre la vista del agente.':'Cambios guardados en Excel. La guía se actualizará en unos segundos.'
+  }catch{
+   $('failure').textContent='No se pudo guardar. Comprueba los permisos, cierra Excel y recarga la lista antes de reintentar.'
+   $('saveRow').disabled=false
+  }
+ }
+ modal.showModal()
+}
+function sources(page,doc){
+ if(!admin)return
+ for(const file of doc.files){
+  if(demo){add(page,'p',file+' · Ejemplo local');continue}
+  const button=add(page,'button','Descargar '+file,async()=>{
+   const res=await fetch('./source/'+encodeURIComponent(file),{headers:auth()})
+   if(!res.ok){$('status').textContent='Acceso denegado. Abre el enlace privado del servidor.';return}
+   const link=document.createElement('a')
+   link.href=URL.createObjectURL(await res.blob())
+   link.download=file
+   link.click()
+   setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+  })
+ }
+ if(!demo)add(page,'p',doc.sheets?'Usa Editar en la fila para actualizar el Excel del servidor.':'Para actualizar este documento, edita el Word y reemplázalo en la carpeta sources del servidor con el mismo nombre.')
+}
+function sheet(parent,doc,q){
+ const [s,...others]=doc.sheets
+ const main=s.headers.length===5
+ if(!main)return
  add(parent,'h3',s.name)
- if(s.note)add(parent,'p',s.note)
+ if(s.note)add(parent,'p',s.note).className='sheetNote'
+ const guide=add(parent,'div','')
+ guide.className='guidance'
+ for(const state of ['Yes','No',''])add(guide,'div',rules[state])
+ add(guide,'small',demo?'Ejemplo de formación':'Fuente · de prueba Handbook / Handling Reprocessing')
+ for(const extra of others){
+  const info=add(parent,'details','')
+  info.open=true
+  add(info,'summary',extra.name+' · Para todos los productos')
+  for(const row of extra.rows)row.forEach((v,i)=>{
+   if(v)add(info,'p',(i?extra.headers[i]+' · ':'')+v)
+  })
+ }
+ const matches=(r,i,value)=>norm(r.join(' ')+' '+(s.comments?.[s.numbers[i]]||'')).includes(value)
  const input=add(parent,'input','')
  input.type='search'
- input.placeholder='Filtrar producto, clasificación o nota…'
+ input.placeholder='Buscar en los productos y notas…'
  input.setAttribute('aria-label','Filtrar '+s.name)
+ if(activeSheet!==doc.title){filterText='';filterState='all';activeSheet=doc.title}
+ input.value=filterText||(q&&s.rows.some((r,i)=>matches(r,i,q))?q:'')
+ const controls=add(parent,'div','')
+ controls.className='filters'
  const count=add(parent,'p','')
+ const warning=add(parent,'div','')
  const box=add(parent,'div','')
  box.className='scroll grid'
  const table=add(box,'table','')
  const header=add(add(table,'thead',''),'tr','')
- s.headers.forEach(h=>add(header,'th',h))
+ const names=['Producto','Clasificación','¿Reprocesar?','Activo','Notas']
+ if(admin)names.unshift('Acción')
+ names.forEach(h=>add(header,'th',h))
  const tbody=add(table,'tbody','')
  function filter(){
+  controls.replaceChildren()
+  for(const key of ['all','Yes','No','']){
+   const n=s.rows.filter(r=>key==='all'||r[2]===key).length
+   const button=add(controls,'button',(labels[key]||'Todos')+' · '+n,()=>{
+    filterState=key
+    if(key==='all')input.value=filterText=''
+    filter()
+   })
+   button.setAttribute('aria-pressed',filterState===key)
+  }
   const value=norm(input.value.trim())
-  const rows=s.rows.filter(r=>norm(r.join(' ')).includes(value))
+  const ids=s.rows.map((_,i)=>i).filter(i=>matches(s.rows[i],i,value)&&(filterState==='all'||s.rows[i][2]===filterState))
   tbody.replaceChildren()
-  count.textContent=rows.length+' de '+s.rows.length+' filas · — indica un campo vacío en el original'
-  for(const row of rows){
-   const tr=add(tbody,'tr','')
-   for(const value of row){
-    const td=add(tr,'td',value||'—')
-    if(['yes','no'].includes(value.toLowerCase()))td.className=value.toLowerCase()
-   }
+  count.textContent=ids.length+' de '+s.rows.length+' productos · Activo y reprocesable son campos independientes.'
+  warning.textContent=ids.length?'':filterState!=='all'?'Sin coincidencias. Prueba con Todos.':rules['']
+  warning.className=ids.length?'':'pending'
+  for(const i of ids){
+   const r=s.rows[i],tr=add(tbody,'tr','')
+   if(admin)add(add(tr,'td',''),'button','Editar',()=>editRow(doc,i,filter))
+   const title=add(tr,'td',r[0])
+   add(title,'div','Fila '+s.numbers[i]).className='rowId'
+   add(tr,'td',r[1]||'—')
+   add(tr,'td',labels[r[2]]??r[2]).className=r[2]==='Yes'?'yes':r[2]==='No'?'no':'unknown'
+   add(tr,'td',r[3]?(labels[r[3]]||r[3]):'Sin dato')
+   const notes=add(tr,'td',r[4]||'Sin nota registrada')
+   const comment=s.comments?.[s.numbers[i]]
+   if(comment)add(notes,'div','Comentario · '+comment).className='sheetNote'
+   if(!r[2])add(notes,'div','Escalar y consultar a el equipo de ejemplo.').className='unknown'
   }
  }
- if(s.rows.length>1&&s.rows.some(r=>norm(r.join(' ')).includes(q)))input.value=q
- if(s.rows.length<=1)input.hidden=true
- input.oninput=filter
+ input.oninput=()=>{filterText=input.value;filter()}
  filter()
 }
 function reader(page,node){
@@ -243,12 +384,13 @@ function reader(page,node){
    if(input){input.value=d.title.split(' ')[0];input.oninput()}
   })
  }
+ sources(page,d)
  const details=add(page,'details','')
  add(details,'summary','Fuentes · '+d.files.length)
  d.files.forEach(f=>add(details,'p',f))
  if(node.label.includes('Training'))notice(page,'Ejemplo de formación para este producto. Falta completar el catálogo y confirmar la vigencia de cada guía.')
  if(d.sheets){
-  d.sheets.forEach(s=>sheet(page,s,q))
+  sheet(page,d,q)
   return
  }
  const tools=add(page,'div','')
@@ -297,6 +439,11 @@ function matches(id,q,seen=new Set()){
 function render(){
  if(!book)return
  const list=$('list'),page=$('page'),nodes=book.nodes
+ if(admin){
+  document.querySelector('h1').textContent='Documentos del equipo'
+  document.querySelector('header span:last-of-type').textContent='Administración'
+  $('adminHelp').textContent=demo?'Demo con datos ficticios. Guarda y abre la vista de agente en este mismo navegador. No introduzcas información privada.':'Elige un archivo para consultarlo. En Reprocesamiento puedes actualizar el Excel. El PowerPoint se conserva sin cambios.'
+ }
  const lastScroll=list.parentElement.scrollTop
  list.replaceChildren()
  page.replaceChildren()
@@ -309,7 +456,8 @@ function render(){
   ['Políticas pendientes',n=>n===nodes.policies&&!n.steps.length,'todo']
  ]){
   const target=book.roots.find(id=>test(nodes[id]))
-  if(target)add(shortcuts,'button',name,()=>{
+  if(target&&(!admin||book.nodes[target].doc))add(shortcuts,'button',name,()=>{
+   filterText='';filterState='all'
    $('query').value=style==='key'?'Product Training · Ejemplos':''
    previousProcess=null
    select(target)
@@ -317,8 +465,8 @@ function render(){
  }
 
  $('mode').textContent=nodes.refund?'Piloto · Datos ficticios':'Piloto · Datos ficticios'
- const ids=book.roots.filter(id=>matches(id,norm($('query').value.trim())))
- $('count').textContent='Procesos y guías · '+ids.length
+ const ids=book.roots.filter(id=>(!admin||nodes[id].doc)&&matches(id,norm($('query').value.trim())))
+ $('count').textContent=admin?'Fuentes · '+ids.reduce((n,id)=>n+nodes[id].doc.files.length,0)+' archivos':'Procesos y guías · '+ids.length
  if(!ids.length){add(page,'h2','Sin resultados');return}
  if(!ids.includes(root)){root=ids[0];path=[{id:root}]}
  for(const group of new Set(ids.map(id=>nodes[id].label))){
@@ -379,7 +527,9 @@ async function refresh(){
    previousProcess=null
    const changed=!!book
    book=data
-   if(!book.nodes[root])path=[]
+   if(!changed&&(admin||location.hash==='#reprocessing'))root=book.roots.find(id=>book.nodes[id].doc?.sheets)
+   if(root&&!path.length)path=[{id:root}]
+   if(!book.nodes[root]){path=[];root=null}
    if(!path.every((s,i)=>book.nodes[s.id]&&(!i||book.nodes[path[i-1].id].choices[s.answer]===s.id)))path=[{id:root}]
    render()
    $('note').textContent='Process Book · Versión '+book.version
@@ -389,6 +539,13 @@ async function refresh(){
  }catch{$('status').textContent='Sin conexión con el manual. Reintentando…'}
  if(!window.staticBook)setTimeout(refresh,5000)
 }
+if(demo)window.addEventListener('storage',e=>{
+ if(e.key===demoKey){
+  for(const doc of libraryData.docs)applyDemo(doc)
+  render()
+  $('status').textContent='Lista actualizada desde el panel de administración.'
+ }
+})
 refresh()
 </script>
 </html>
